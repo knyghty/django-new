@@ -9,8 +9,8 @@ from django.test import SimpleTestCase
 
 
 class NewCommandTests(SimpleTestCase):
-    def create_project(self, choice, project_name):
-        old_cwd = os.getcwd()
+    def create_project(self, choice: str, project_name: str) -> set[str]:
+        old_cwd = pathlib.Path.cwd()
         with tempfile.TemporaryDirectory() as tmp:
             os.chdir(tmp)
             try:
@@ -24,16 +24,16 @@ class NewCommandTests(SimpleTestCase):
             finally:
                 os.chdir(old_cwd)
 
-    def test_default_project(self):
+    def test_default_project(self) -> None:
         files = self.create_project("1", "myproject")
         self.assertIn("myproject/manage.py", files)
         self.assertIn("myproject/myproject/settings.py", files)
 
-    def test_single_file_project(self):
+    def test_single_file_project(self) -> None:
         files = self.create_project("2", "myproject")
         self.assertIn("myproject/main.py", files)
 
-    def test_classic_project(self):
+    def test_classic_project(self) -> None:
         files = self.create_project("3", "myproject")
         self.assertIn("myproject/manage.py", files)
         self.assertIn("myproject/myproject/settings.py", files)
