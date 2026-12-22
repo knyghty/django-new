@@ -1,7 +1,12 @@
+from typing import TYPE_CHECKING
+
 from django.core.management import BaseCommand
 from django.core.management import call_command
 
 from ...conf import TEMPLATES_DIR
+
+if TYPE_CHECKING:
+    from django.core.management.base import CommandParser
 
 PROJECT_STRUCTURE_MAP = {
     "1": f"{TEMPLATES_DIR}/default",
@@ -13,10 +18,10 @@ PROJECT_STRUCTURE_MAP = {
 class Command(BaseCommand):
     help = "Create a new Django project."
 
-    def add_arguments(self, parser):
+    def add_arguments(self, parser: "CommandParser") -> None:
         parser.add_argument("project_name", type=str)
 
-    def handle(self, *args, **options):
+    def handle(self, *args: str, **options: object) -> None:
         project_name = options["project_name"]
         self.stdout.write("Which type of project would you like to create?")
         self.stdout.write("1: Quick start Django project")
