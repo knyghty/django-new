@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.33.0"]
+requires = ["hatchling>=1.33.0", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
@@ -26,12 +26,12 @@ classifiers = [
 ]
 dependencies = ["django"]
 description = "A reference implementation for the 'new' command"
+dynamic = ["version"]
 license = "MIT"
 license-files = ["LICENSE"]
 name = "django-new"
 readme = "README.rst"
 requires-python = ">=3.10"
-version = "0.1.0"
 
 [project.urls]
 Homepage = "https://github.com/knyghty/django-new"
@@ -50,6 +50,9 @@ only-include = ["django_new"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["django_new"]
+
+[tool.hatch.version]
+source = "vcs"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
